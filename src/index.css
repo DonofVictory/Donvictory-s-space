@@ -1,0 +1,454 @@
+@import "tailwindcss";
+
+:root {
+  --font-archivo: "Archivo";
+  --font-poppins: "Poppins";
+  --accent-warm: #c2571a;
+  --bg: #f4efe6;
+  --surface: #fbf9f5;
+  --surface-subtle: #eee8dd;
+  --surface-hover: #e6dfd2;
+  --border: rgba(48, 38, 22, 0.09);
+  --border-strong: rgba(48, 38, 22, 0.16);
+  --border-hover: rgba(48, 38, 22, 0.3);
+  --text-primary: #1c1a16;
+  --text-secondary: #57524a;
+  --text-tertiary: #9a9286;
+  --accent: #1c1a16;
+  --accent-contrast: #fbf9f5;
+  --accent-glow: rgba(48, 38, 22, 0.04);
+  --badge-bg: #ebe5d9;
+  --card-shadow: 0 4px 20px -2px rgba(48, 38, 22, 0.06);
+  --card-shadow-hover: 0 20px 30px -10px rgba(48, 38, 22, 0.1);
+}
+
+:root.dark {
+  --accent-warm: #f08a4b;
+  --bg: #121110;
+  --surface: #1a1917;
+  --surface-subtle: #201f1c;
+  --surface-hover: #2a2825;
+  --border: rgba(255, 250, 240, 0.08);
+  --border-strong: rgba(255, 250, 240, 0.16);
+  --border-hover: rgba(255, 250, 240, 0.32);
+  --text-primary: #f5f2ec;
+  --text-secondary: #a8a299;
+  --text-tertiary: #77716a;
+  --accent: #f5f2ec;
+  --accent-contrast: #121110;
+  --accent-glow: rgba(255, 255, 255, 0.04);
+  --badge-bg: rgba(255, 255, 255, 0.06);
+  --card-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.4);
+  --card-shadow-hover: 0 20px 35px -10px rgba(0, 0, 0, 0.6);
+}
+
+@theme {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-subtle: var(--surface-subtle);
+  --color-surface-hover: var(--surface-hover);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-border-hover: var(--border-hover);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-tertiary: var(--text-tertiary);
+  --color-accent: var(--accent);
+  --color-accent-contrast: var(--accent-contrast);
+  --color-accent-glow: var(--accent-glow);
+  --color-accent-warm: var(--accent-warm);
+  --color-badge-bg: var(--badge-bg);
+
+  --font-display: var(--font-archivo), system-ui, sans-serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-text-primary);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+    line-height: 1.6;
+    transition: background-color 0.25s cubic-bezier(0.16, 1, 0.3, 1), color 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  ::selection {
+    background-color: var(--color-accent);
+    color: var(--color-accent-contrast);
+  }
+}
+
+@layer components {
+
+  /* Rolling text hover: each unit has a copy of itself one line below (::after). */
+  .roll-text {
+    display: inline-flex;
+  }
+
+  .roll-track {
+    display: inline-flex;
+    overflow: hidden;
+    line-height: 1.25;
+    padding-bottom: 0.05em;
+  }
+
+  .roll-unit {
+    position: relative;
+    display: inline-block;
+    white-space: pre;
+    transition: transform 0.45s cubic-bezier(0.65, 0, 0.35, 1);
+  }
+
+  .roll-unit::after {
+    content: attr(data-text);
+    position: absolute;
+    left: 0;
+    top: 100%;
+    padding-top: 0.05em;
+  }
+
+  :is(a, button):hover .roll-unit,
+  :is(a, button):focus-visible .roll-unit {
+    transform: translateY(calc(-100% - 0.05em));
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .roll-unit {
+      transition: none;
+    }
+
+    :is(a, button):hover .roll-unit,
+    :is(a, button):focus-visible .roll-unit {
+      transform: none;
+    }
+  }
+
+  /* Pinned project story */
+  .story-panel {
+    opacity: 0;
+    translate: 0 14px;
+    pointer-events: none;
+    transition: opacity 0.45s ease, translate 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .story-panel.is-active {
+    opacity: 1;
+    translate: 0 0;
+    pointer-events: auto;
+    transition-delay: 0.08s;
+  }
+
+  .story-shot {
+    box-shadow: var(--card-shadow);
+    transition: opacity 0.5s ease, scale 0.6s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.5s ease;
+  }
+
+  @media (min-width: 700px) {
+    .story-shot {
+      opacity: 0.35;
+      scale: 0.96;
+    }
+
+    .story-shot.is-active {
+      opacity: 1;
+      scale: 1;
+      box-shadow: var(--card-shadow-hover);
+    }
+  }
+
+  .story-nav-icon {
+    color: var(--color-text-tertiary);
+    transition:
+      rotate 0.45s cubic-bezier(0.34, 1.56, 0.64, 1),
+      translate 0.3s ease,
+      color 0.3s ease;
+  }
+
+  .story-nav:hover .story-nav-icon {
+    translate: 2px 0;
+  }
+
+  .story-nav[aria-current="true"] .story-nav-icon {
+    rotate: 90deg;
+    translate: 0 0;
+    color: var(--accent-warm);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .story-panel,
+    .story-shot,
+    .story-nav-icon {
+      transition: none;
+    }
+  }
+
+  .hero-await .hero-word {
+    opacity: 0;
+  }
+
+  .hero-await .hero-support {
+    clip-path: inset(0 0 100% 0);
+  }
+
+  .dock-cables {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  .dock-cables path {
+    fill: none;
+    stroke: var(--color-text-tertiary);
+    stroke-width: 1;
+    stroke-linecap: round;
+  }
+
+  .dock-cables circle {
+    fill: var(--color-bg);
+    stroke: var(--color-text-tertiary);
+    stroke-width: 1.25;
+  }
+
+  .scene-layer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100lvh;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0;
+  }
+
+  .minimal-card {
+    background-color: var(--color-surface);
+    border: none;
+    border-radius: 4px;
+    box-shadow: var(--card-shadow);
+    transition: box-shadow 0.25s ease, background-color 0.25s ease;
+    will-change: transform, opacity;
+  }
+
+  .minimal-card:hover {
+    box-shadow: var(--card-shadow-hover);
+  }
+
+  .mono-label {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-text-tertiary);
+  }
+
+  .btn-minimal-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.625rem 1.25rem;
+    border-radius: 4px;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    background-color: var(--color-accent);
+    color: var(--color-accent-contrast);
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .btn-minimal-primary:hover {
+    opacity: 0.92;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px -4px rgba(0, 0, 0, 0.15);
+  }
+
+  .btn-minimal-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.625rem 1.25rem;
+    border-radius: 4px;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    color: var(--color-text-primary);
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .btn-minimal-secondary:hover {
+    background-color: var(--color-surface-hover);
+    border-color: var(--color-border-strong);
+    transform: translateY(-1px);
+  }
+
+  .status-dot {
+    width: 6.5px;
+    height: 6.5px;
+    border-radius: 9999px;
+    background-color: #10b981;
+    box-shadow: 0 0 8px rgba(16, 185, 129, 0.6);
+  }
+}
+
+::-webkit-scrollbar {
+  width: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background-color: var(--color-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--color-border-strong);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--color-text-tertiary);
+}
+
+/*
+ * Display headings: wide, heavy Archivo.
+ * Deliberately outside any @layer so these beat Tailwind's font-weight / tracking
+ * utilities on headings. Sizes and line heights still come from each heading's classes.
+ */
+h1,
+h2 {
+  font-family: var(--font-display);
+  font-stretch: 125%;
+  font-weight: 900;
+  letter-spacing: -0.015em;
+}
+
+h2 {
+  font-weight: 800;
+}
+
+.font-display {
+  font-family: var(--font-display);
+  font-stretch: 125%;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+/* Hero photo: offset outline frame behind the portrait */
+.hero-photo-frame {
+  border: 2px solid var(--accent-warm);
+}
+
+/* Hero marquee: two crossing tilted bands; the front one scrolls a word loop. */
+.hero-marquee {
+  position: relative;
+  left: 50%;
+  width: 100vw;
+  margin-left: -50vw;
+  height: 7.5rem;
+  overflow: hidden;
+}
+
+.hero-marquee-band {
+  position: absolute;
+  left: -5%;
+  width: 110%;
+  top: 50%;
+}
+
+.hero-marquee-back {
+  height: 3.25rem;
+  margin-top: -1.625rem;
+  background: var(--accent-warm);
+  rotate: 2deg;
+}
+
+.hero-marquee-front {
+  height: 3.75rem;
+  margin-top: -1.875rem;
+  display: flex;
+  align-items: center;
+  background: var(--color-text-primary);
+  color: var(--color-bg);
+  rotate: -2.5deg;
+  overflow: hidden;
+}
+
+.hero-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: hero-marquee 40s linear infinite;
+}
+
+.hero-marquee-group {
+  display: flex;
+  flex-shrink: 0;
+}
+
+.hero-marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 2rem;
+  padding-right: 2rem;
+  font-family: var(--font-poppins), system-ui, sans-serif;
+  font-weight: 600;
+  font-size: 1.4rem;
+  white-space: nowrap;
+}
+
+.hero-marquee-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 9999px;
+  background: var(--accent-warm);
+}
+
+@keyframes hero-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-marquee-track {
+    animation: none;
+  }
+}
+
+/* Hero text: geometric Poppins, matching the hero design reference.
+   Class selectors here outrank the global h1 Archivo rule. */
+.font-hero {
+  font-family: var(--font-poppins), system-ui, sans-serif;
+  font-stretch: 100%;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.font-hero-light {
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+/* Hero greeting: editorial italic serif, contrasting the bold geometric name. */
+.font-greeting {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0;
+}

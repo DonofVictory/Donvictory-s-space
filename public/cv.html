@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Donvictory Adewumi - CV</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              "cv-sidebar": "#2d3436",
+              "cv-accent": "#0984e3",
+            },
+            fontFamily: {
+              sans: ["Inter", "sans-serif"],
+              display: ["Outfit", "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+    
+  <link rel="stylesheet" href="/cv.css">
+</head>
+  <body class="bg-gray-100 font-sans text-gray-800">
+    <div class="no-print fixed bottom-8 right-8 z-50">
+      <button
+        onclick="window.print()"
+        class="bg-cv-accent text-white px-6 py-3 rounded-full shadow-2xl hover:scale-105 transition-transform font-bold uppercase tracking-widest text-xs"
+      >
+        Print / Save PDF
+      </button>
+    </div>
+
+    <div
+      class="cv-container max-w-[210mm] mx-auto bg-white shadow-2xl flex overflow-hidden relative"
+    >
+      <aside
+        class="w-[30%] bg-cv-sidebar text-white py-4 px-5 flex flex-col gap-4 sidebar"
+      >
+        <section>
+          <div class="border-b border-white/10 pb-1 mb-2">
+            <h2 class="text-[10px] font-black tracking-[0.2em] uppercase">
+              Contact
+            </h2>
+          </div>
+          <ul class="space-y-2 text-[10px] font-medium text-gray-300">
+            <li class="flex items-center gap-2">
+              <span class="opacity-50 text-[8px]">TEL:</span> +234 909 173 5644
+            </li>
+            <li class="flex items-center gap-2">
+              <span class="opacity-50 text-[8px]">MAIL:</span>
+              donvictoryadewumi4@gmail.com
+            </li>
+            <li class="flex items-center gap-2">
+              <span class="opacity-50 text-[8px]">LOC:</span> Lagos, Nigeria
+            </li>
+            <li class="flex items-center gap-2">
+              <span class="opacity-50 text-[8px]">WEB:</span>
+              https://my-portfolio-1-don.vercel.app/
+            </li>
+            <li class="flex items-center gap-2">
+              <span class="opacity-50 text-[8px]">GIT:</span>
+              github.com/donvictory
+            </li>
+          </ul>
+        </section>
+
+        <section>
+          <div class="border-b border-white/10 pb-1 mb-2">
+            <h2 class="text-[10px] font-black tracking-[0.2em] uppercase">
+              Core Skills
+            </h2>
+          </div>
+          <div class="space-y-4">
+            <div>
+              <h3 class="text-[9px] font-black uppercase text-white/40 mb-2">
+                Frontend
+              </h3>
+              <ul class="space-y-1 text-[9px] text-gray-300">
+                <li>• React, Next.js, Redux</li>
+                <li>• JavaScript (ES6+), TypeScript</li>
+                <li>• Tailwind CSS, Framer Motion</li>
+                <li>• Vite, Webpack, NPM/Yarn</li>
+              </ul>
+            </div>
+            <div>
+              <h3 class="text-[9px] font-black uppercase text-white/40 mb-2">
+                Workflow
+              </h3>
+              <ul class="space-y-1 text-[9px] text-gray-300">
+                <li>• REST & GraphQL Integration</li>
+                <li>• Git, GitHub Actions, CI/CD</li>
+                <li>• Vercel, Netlify, AWS</li>
+                <li>• Figma to Code, UI/UX Design</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <div class="border-b border-white/10 pb-1 mb-2">
+            <h2 class="text-[10px] font-black tracking-[0.2em] uppercase">
+              Education
+            </h2>
+          </div>
+          <div class="space-y-2">
+            <h3 class="text-[10px] font-bold text-white">B.Sc. Mathematics</h3>
+            <p class="text-[9px] text-gray-400">University of Lagos</p>
+            <p class="text-[8px] text-gray-500 italic">2021 — 2025</p>
+          </div>
+        </section>
+
+        <section>
+          <div class="border-b border-white/10 pb-1 mb-2">
+            <h2 class="text-[10px] font-black tracking-[0.2em] uppercase">
+              Languages
+            </h2>
+          </div>
+          <ul class="space-y-1 text-[10px] text-gray-300">
+            <li>• English (Fluent)</li>
+            <li>• Yoruba (Native)</li>
+          </ul>
+        </section>
+
+        <div
+          class="mt-auto pt-4 text-[8px] text-white/20 font-bold uppercase tracking-widest"
+        >
+          © 2025 DONVICTORY
+        </div>
+      </aside>
+
+      <main class="flex-1 py-4 px-8 flex flex-col gap-4">
+        <header class="mb-3">
+          <h1
+            class="text-3xl font-black font-display text-cv-sidebar tracking-tighter uppercase leading-none"
+          >
+            Donvictory<br /><span class="text-cv-accent">Adewumi</span>
+          </h1>
+          <p
+            class="text-[11px] tracking-widest uppercase font-bold text-gray-400 mt-1"
+          >
+            Frontend Engineer & UI Designer
+          </p>
+        </header>
+
+        <section>
+          <div class="flex items-center gap-4 mb-2">
+            <h2
+              class="text-[10px] font-black tracking-[0.3em] uppercase text-cv-accent whitespace-nowrap"
+            >
+              Profile Summary
+            </h2>
+            <div class="h-px w-full bg-gray-100"></div>
+          </div>
+          <p class="text-[10px] leading-relaxed text-gray-600">
+            Strategic Frontend Engineer specializing in building scalable,
+            user-centric web applications. Expert in React ecosystems with a
+            strong foundation in Mathematics, enabling a unique perspective on
+            complex state management and performance optimization.
+          </p>
+        </section>
+
+        <section>
+          <div class="flex items-center gap-4 mb-2">
+            <h2
+              class="text-[10px] font-black tracking-[0.3em] uppercase text-cv-accent whitespace-nowrap"
+            >
+              Experience
+            </h2>
+            <div class="h-px w-full bg-gray-100"></div>
+          </div>
+          <div class="space-y-4">
+            <div class="relative">
+              <div class="flex justify-between items-baseline mb-1">
+                <h3 class="font-bold text-sm text-gray-800">
+                  Frontend Engineer (Lead)
+                </h3>
+                <span class="text-[9px] font-bold text-gray-400 uppercase"
+                  >2024 — Present</span
+                >
+              </div>
+              <p class="text-[10px] text-cv-accent font-bold mb-2">
+                Terakins Global (Freelance)
+              </p>
+              <ul class="text-[9px] text-gray-600 space-y-0.5 list-disc pl-4">
+                <li>
+                  Architected e-commerce platform using React/Tailwind, leading
+                  to <span class="font-bold">40% increase</span> user retention.
+                </li>
+                <li>
+                  Optimized asset delivery, reducing initial load times by 1.2s
+                  across the platform.
+                </li>
+              </ul>
+            </div>
+
+            <div class="relative">
+              <div class="flex justify-between items-baseline mb-1">
+                <h3 class="font-bold text-sm text-gray-800">
+                  Customer Experience & Support
+                </h3>
+                <span class="text-[9px] font-bold text-gray-400 uppercase"
+                  >2023 — 2024</span
+                >
+              </div>
+              <p class="text-[10px] text-cv-accent font-bold mb-2">Kuda MFB</p>
+              <ul class="text-[10px] text-gray-600 space-y-1 list-disc pl-4">
+                <li>
+                  Resolved technical account issues for thousands of users
+                  through structured ticket management.
+                </li>
+                <li>
+                  Collaborated with product teams to identify and document
+                  repeating UI friction points.
+                </li>
+              </ul>
+            </div>
+
+            <div class="relative">
+              <div class="flex justify-between items-baseline mb-1">
+                <h3 class="font-bold text-sm text-gray-800">Onchain Analyst</h3>
+                <span class="text-[9px] font-bold text-gray-400 uppercase"
+                  >2023</span
+                >
+              </div>
+              <p class="text-[10px] text-cv-accent font-bold mb-2">
+                Alphanomics
+              </p>
+              <ul class="text-[10px] text-gray-600 space-y-1 list-disc pl-4">
+                <li>
+                  Translated complex blockchain data into actionable reports for
+                  institutional stakeholders.
+                </li>
+                <li>
+                  Honed technical communication skills and logical data
+                  structuring.
+                </li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <div class="flex items-center gap-4 mb-2">
+            <h2
+              class="text-[10px] font-black tracking-[0.3em] uppercase text-cv-accent whitespace-nowrap"
+            >
+              Selected Projects
+            </h2>
+            <div class="h-px w-full bg-gray-100"></div>
+          </div>
+          <div class="grid grid-cols-2 gap-4">
+            <div class="space-y-0.5">
+              <h4 class="text-[10px] font-bold text-gray-800">DriftCare NG</h4>
+              <p class="text-[9px] text-gray-500">
+                AI-powered health preventive monitor tailored for Nigeria.
+              </p>
+            </div>
+            <div class="space-y-0.5">
+              <h4 class="text-[10px] font-bold text-gray-800">
+                Naija Tax Guide
+              </h4>
+              <p class="text-[9px] text-gray-500">
+                Strategic literacy tool for simplified tax reform education.
+              </p>
+            </div>
+            <div class="col-span-2 mt-2 pt-2 border-t border-gray-50">
+              <p class="text-[9px] italic text-gray-400 text-center">
+                Full case studies and code available at
+                <span class="text-cv-accent font-bold"
+                  >https://my-portfolio-1-don.vercel.app/</span
+                >
+              </p>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>
