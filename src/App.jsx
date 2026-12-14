@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { Suspense, lazy, useCallback, useEffect, useState } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowUp, Menu } from "lucide-react";
@@ -7,16 +7,32 @@ import { projects } from "./data";
 import { startSmoothScroll, scrollToTarget } from "./lib/smoothScroll";
 import PillNav from "./components/reactbits/PillNav";
 import TargetCursor from "./components/reactbits/TargetCursor";
-import ScrollVelocity from "./components/reactbits/ScrollVelocity";
 import Hero from "./components/Hero";
 import Works from "./components/Works";
 import Disciplines from "./components/Disciplines";
 import About from "./components/About";
 import Contact from "./components/Contact";
-import ProjectModal from "./components/ProjectModal";
-import MobileMenu from "./components/MobileMenu";
 
 gsap.registerPlugin(ScrollTrigger);
+
+// These three are the only users of motion (~40 KB gzip), so they load on
+// their own and keep it out of the first download.
+const loadScrollVelocity = () => import("./components/reactbits/ScrollVelocity");
+const loadProjectModal = () => import("./components/ProjectModal");
+const loadMobileMenu = () => import("./components/MobileMenu");
+const ScrollVelocity = lazy(loadScrollVelocity);
+const ProjectModal = lazy(loadProjectModal);
+const MobileMenu = lazy(loadMobileMenu);
+
+// Fetch the overlays once the page is idle so the first open has no delay.
+function prefetchOverlays() {
+  const run = () => {
+    loadProjectModal();
+    loadMobileMenu();
+  };
+  if ("requestIdleCallback" in window) window.requestIdleCallback(run, { timeout: 4000 });
+  else setTimeout(run, 2500);
+}
 
 const NAV_ITEMS = [
   { label: "Home", href: "#intro" },
@@ -27,6 +43,7 @@ const NAV_ITEMS = [
 ];
 
 const MARQUEE_WORDS = ["Frontend", "Backend", "Automation", "System Design", "User-first"];
+const MARQUEE_TEXT = MARQUEE_WORDS.join("  ✦  ") + "  ✦  ";
 
 
 export default function App() {
@@ -35,7 +52,28 @@ export default function App() {
   const [showScrollTop, setShowScrollTop] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
+  // Mount each overlay only after its first open; it stays mounted after that
+  // so its closing animation can play.
+  const [menuMounted, setMenuMounted] = useState(false);
+  const [modalMounted, setModalMounted] = useState(false);
+
   useEffect(() => startSmoothScroll(), []);
+
+  useEffect(() => {
+    if (document.readyState === "complete") prefetchOverlays();
+    else window.addEventListener("load", prefetchOverlays, { once: true });
+    return () => window.removeEventListener("load", prefetchOverlays);
+  }, []);
+
+  const openProject = useCallback((project) => {
+    setModalMounted(true);
+    setSelectedProject(project);
+  }, []);
+
+  const openMenu = useCallback(() => {
+    setMenuMounted(true);
+    setMenuOpen(true);
+  }, []);
 
   // One trigger per section keeps the nav pill on the section in view.
   useEffect(() => {
@@ -119,7 +157,8 @@ export default function App() {
           </div>
           <button
             type="button"
-            onClick={() => setMenuOpen(true)}
+            onClick={openMenu}
+            onPointerEnter={loadMobileMenu}
             className="pointer-events-auto flex h-11 items-center gap-2 rounded-full border border-line bg-canvas/80 px-4 text-sm font-semibold text-fg backdrop-blur-md md:hidden"
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
@@ -133,30 +172,43 @@ export default function App() {
         <Hero />
 
         <div className="border-y border-line py-6 sm:py-8" aria-hidden="true">
-          <ScrollVelocity
-            texts={[MARQUEE_WORDS.join("  ✦  ") + "  ✦  "]}
-            velocity={40}
-            className="display px-3 text-[clamp(1.5rem,3vw,2.5rem)] text-fg"
-            fadeEdges
-            skewWithVelocity={6}
-          />
+          <Suspense
+            fallback={
+              <div className="overflow-hidden whitespace-nowrap">
+                <span className="display px-3 text-[clamp(1.5rem,3vw,2.5rem)] text-fg opacity-0">
+                  {MARQUEE_TEXT}
+                </span>
+              </div>
+            }
+          >
+            <ScrollVelocity
+              texts={[MARQUEE_TEXT]}
+              velocity={40}
+              className="display px-3 text-[clamp(1.5rem,3vw,2.5rem)] text-fg"
+              fadeEdges
+              skewWithVelocity={6}
+            />
+          </Suspense>
         </div>
 
-        <Works projects={projects} onSelectProject={setSelectedProject} />
+        <Works projects={projects} onSelectProject={openProject} />
         <Disciplines />
         <About />
         <Contact />
       </main>
 
-      <MobileMenu
-        open={menuOpen}
-        onClose={closeMenu}
-        items={NAV_ITEMS}
-        activeHref={activeHref}
-        onNavigate={handleMobileNav}
-      />
-
-      <ProjectModal project={selectedProject} onClose={closeProject} />
+      <Suspense fallback={null}>
+        {menuMounted && (
+          <MobileMenu
+            open={menuOpen}
+            onClose={closeMenu}
+            items={NAV_ITEMS}
+            activeHref={activeHref}
+            onNavigate={handleMobileNav}
+          />
+        )}
+        {modalMounted && <ProjectModal project={selectedProject} onClose={closeProject} />}
+      </Suspense>
 
       <button
         type="button"
