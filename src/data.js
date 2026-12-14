@@ -43,6 +43,23 @@ export const projects = [
     code: "https://github.com/JasmondWorks/Faithcare-Frontend",
   },
   {
+    id: 8,
+    title: "Father Christmas NG",
+    tags: ["react", "fastify", "prisma", "postgresql", "tailwind", "framer-motion", "vite"],
+    desc: "A booking marketplace for Nigeria. Schools and event organisers find a Father Christmas and request them for their date. The Father Christmas accepts or declines, and an admin approves every profile before it goes live. Built as a full-stack app: a React front end on Vercel, a Fastify and Prisma API on Render, PostgreSQL on Neon, with Cloudinary for images and Resend for email.",
+    image: "/projects/Fatherchristmas.png",
+    live: "https://fatherchristmas.com.ng",
+  },
+  {
+    id: 9,
+    title: "EverythingMarvellous",
+    tags: ["next.js", "react", "typescript", "gsap", "lenis"],
+    desc: "A rate card and portfolio site for a Lagos mobile videographer who films weddings, brand shoots and events on a phone. Visitors can see her work, compare her packages and book her on WhatsApp in a couple of taps. The look is cartoon-like, in brown and nude tones, with hand-drawn doodles, stickers, polaroids and a clapperboard.",
+    image: "/projects/EverythingMarvellous.png",
+    live: "https://everythingmarvellous.vercel.app",
+    code: "https://github.com/DonofVictory/EverythingMarvellous",
+  },
+  {
     id: 3,
     title: "Terakins Global",
     tags: ["web", "react", "tailwind", "framer-motion"],

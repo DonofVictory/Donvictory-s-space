@@ -18,6 +18,12 @@ const TAG_LABELS = {
   "tanstack-query": "TanStack Query",
   zod: "Zod",
   tiptap: "Tiptap",
+  gsap: "GSAP",
+  lenis: "Lenis",
+  fastify: "Fastify",
+  prisma: "Prisma",
+  postgresql: "PostgreSQL",
+  vite: "Vite",
 };
 
 function ProjectDetails({ project, onDetails }) {
