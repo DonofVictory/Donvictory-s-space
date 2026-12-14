@@ -27,10 +27,19 @@ export default defineConfig([
         'error',
         {
           varsIgnorePattern: '^[A-Z_]|motion',
-          argsIgnorePattern: '^_',
+          // Capitalised args are components used in JSX, e.g. `icon: Icon`.
+          argsIgnorePattern: '^_|^[A-Z]',
           ignoreRestSiblings: true,
         },
       ],
+    },
+  },
+  {
+    // Vendored React Bits components: kept as upstream ships them.
+    files: ['src/components/reactbits/**'],
+    rules: {
+      'react-hooks/refs': 'off',
+      'react-hooks/set-state-in-effect': 'off',
     },
   },
 ])

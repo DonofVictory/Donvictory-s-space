@@ -1,127 +1,94 @@
-import React, { useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useEffect, useRef } from "react";
+import { motion, AnimatePresence } from "motion/react";
 import { X, ArrowUpRight, Github } from "lucide-react";
+import { lockScroll } from "../lib/smoothScroll";
 
-const ProjectModal = ({ project, onClose }) => {
+export default function ProjectModal({ project, onClose }) {
+  const closeRef = useRef(null);
+
   useEffect(() => {
-    const handleKeyDown = (e) => {
+    if (!project) return undefined;
+    const previouslyFocused = document.activeElement;
+    const onKey = (e) => {
       if (e.key === "Escape") onClose();
     };
-    if (project) {
-      document.body.style.overflow = "hidden";
-      window.addEventListener("keydown", handleKeyDown);
-    }
+    lockScroll(true);
+    window.addEventListener("keydown", onKey);
+    closeRef.current?.focus();
     return () => {
-      document.body.style.overflow = "auto";
-      window.removeEventListener("keydown", handleKeyDown);
+      lockScroll(false);
+      window.removeEventListener("keydown", onKey);
+      previouslyFocused?.focus?.();
     };
   }, [project, onClose]);
 
   return (
     <AnimatePresence>
       {project && (
-        <div className="fixed inset-0 z-[150] flex items-center justify-center p-4 sm:p-6 lg:p-10 overflow-y-auto">
+        <div className="fixed inset-0 z-[150] flex items-end justify-center sm:items-center sm:p-6">
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
+            transition={{ duration: 0.25 }}
             onClick={onClose}
-            className="fixed inset-0 bg-black/60 dark:bg-black/80 backdrop-blur-sm"
+            className="absolute inset-0 bg-fg/50 backdrop-blur-sm"
             aria-hidden="true"
           />
 
           <motion.div
-            initial={{ opacity: 0, scale: 0.97, y: 12 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.97, y: 12 }}
-            transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-            className="relative w-full max-w-3xl bg-surface border-none rounded-[4px] shadow-2xl overflow-hidden max-h-[90vh] flex flex-col z-10 my-auto"
+            initial={{ opacity: 0, y: 40 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 40 }}
+            transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+            className="relative z-10 flex max-h-[92svh] w-full max-w-4xl flex-col overflow-hidden rounded-t-[28px] border border-line bg-raised sm:rounded-[28px]"
             role="dialog"
             aria-modal="true"
             aria-labelledby="modal-title"
           >
-            <div className="flex items-center justify-between px-6 py-4 border-b border-border/50 bg-surface-subtle">
-              <div className="flex items-center gap-2">
-                <span className="text-xs font-mono text-text-secondary">{project.title}</span>
-              </div>
-              <button
-                onClick={onClose}
-                className="w-8 h-8 flex items-center justify-center rounded-[4px] text-text-secondary hover:text-text-primary hover:bg-surface transition-all"
-                aria-label="Close modal"
-              >
-                <X size={16} />
-              </button>
-            </div>
+            <button
+              ref={closeRef}
+              type="button"
+              onClick={onClose}
+              className="cursor-target absolute right-4 top-4 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-canvas/90 text-fg shadow-sm backdrop-blur transition-colors hover:bg-canvas"
+              aria-label="Close project details"
+            >
+              <X size={18} />
+            </button>
 
-            <div className="overflow-y-auto w-full p-6 sm:p-8 space-y-8">
-              <div className="w-full aspect-[16/9] overflow-hidden rounded-[4px] bg-surface-subtle relative">
-                <img
-                  src={project.image}
-                  alt={project.title}
-                  className="w-full h-full object-cover object-top"
-                />
-              </div>
-
-              <div className="space-y-3">
-                <div className="flex flex-wrap gap-1.5">
-                  {project.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="font-mono text-[10px] uppercase px-2 py-0.5 rounded-[4px] bg-surface-subtle text-text-secondary"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-                <h2
-                  id="modal-title"
-                  className="text-2xl sm:text-3xl font-bold tracking-tight text-text-primary"
-                >
-                  {project.title}
-                </h2>
-              </div>
-
-              <div className="space-y-6 text-sm text-text-secondary leading-relaxed">
-                <div className="space-y-2">
-                  <h4 className="mono-label">Overview</h4>
-                  <p className="text-text-primary text-base leading-relaxed">
-                    {project.desc}
-                  </p>
+            <div className="overflow-y-auto overscroll-contain" data-lenis-prevent>
+              <div className="p-3">
+                <div className="aspect-[16/9] overflow-hidden rounded-[20px] bg-canvas">
+                  <img src={project.image} alt={`Screenshot of ${project.title}`} className="h-full w-full object-cover object-top" />
                 </div>
               </div>
 
-              <div className="pt-4 border-t border-border flex flex-wrap items-center justify-between gap-4">
-                <div className="flex items-center gap-3">
-                  {project.live && (
-                    <a
-                      href={project.live}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="btn-minimal-primary"
-                    >
-                      Launch Live Product <ArrowUpRight size={14} />
-                    </a>
-                  )}
-                  {!project.live && project.liveSoon && (
-                    <span
-                      className="btn-minimal-primary opacity-45 cursor-not-allowed select-none"
-                      aria-disabled="true"
-                    >
-                      Live link coming soon
-                    </span>
-                  )}
-                  {project.code && (
-                    <a
-                      href={project.code}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="btn-minimal-secondary"
-                    >
-                      <Github size={14} /> GitHub Repository
-                    </a>
-                  )}
+              <div className="space-y-6 px-6 pb-8 pt-5 sm:px-10 sm:pb-10">
+                <div className="space-y-3">
+                  <h2 id="modal-title" className="heading text-4xl text-fg sm:text-5xl">
+                    {project.title}
+                  </h2>
+                  {project.role && <p className="text-muted">{project.role}</p>}
                 </div>
+
+                <p className="max-w-[65ch] text-lg leading-relaxed text-fg">{project.desc}</p>
+
+                <p className="text-sm text-subtle">Built with {project.tags.join(", ")}</p>
+
+                {(project.live || project.code) && (
+                  <div className="flex flex-wrap gap-3 border-t border-line pt-6">
+                    {project.live && (
+                      <a href={project.live} target="_blank" rel="noopener noreferrer" className="btn btn-solid cursor-target">
+                        Visit live site <ArrowUpRight size={16} aria-hidden="true" />
+                      </a>
+                    )}
+                    {project.code && (
+                      <a href={project.code} target="_blank" rel="noopener noreferrer" className="btn btn-ghost cursor-target">
+                        <Github size={16} aria-hidden="true" /> View code on GitHub
+                      </a>
+                    )}
+                  </div>
+                )}
               </div>
             </div>
           </motion.div>
@@ -129,6 +96,4 @@ const ProjectModal = ({ project, onClose }) => {
       )}
     </AnimatePresence>
   );
-};
-
-export default ProjectModal;
+}
