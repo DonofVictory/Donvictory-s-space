@@ -45,21 +45,12 @@ export default function About() {
             </p>
           </div>
 
-          <div className="mt-12 grid gap-10 border-t border-line pt-10 md:grid-cols-2">
-            <div>
-              <h3 className="heading mb-3 text-xl text-fg">Beyond the code</h3>
-              <p className="text-lg leading-relaxed text-muted">
-                When I'm not writing code or building products, you'll find me playing the bass
-                guitar, playing sports, or at the gym.
-              </p>
-            </div>
-            <figure>
-              <h3 className="heading mb-3 text-xl text-fg">Guiding ethos</h3>
-              <blockquote className="border-l-2 border-fg pl-5 text-lg leading-relaxed text-fg">
-                Every visual element should have an architectural rationale. When code is clean and
-                interfaces are clear, user trust follows naturally.
-              </blockquote>
-            </figure>
+          <div className="mt-12 max-w-2xl border-t border-line pt-10">
+            <h3 className="heading mb-3 text-xl text-fg">Beyond the code</h3>
+            <p className="text-lg leading-relaxed text-muted">
+              When I'm not writing code or building products, you'll find me playing the bass
+              guitar, playing sports, or at the gym.
+            </p>
           </div>
         </div>
       </div>
