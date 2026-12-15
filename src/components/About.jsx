@@ -45,7 +45,7 @@ export default function About() {
             </p>
           </div>
 
-          <div className="mt-12 max-w-2xl border-t border-line pt-10">
+          <div className="mt-12 border-t border-line pt-10">
             <h3 className="heading mb-3 text-xl text-fg">Beyond the code</h3>
             <p className="text-lg leading-relaxed text-muted">
               When I'm not writing code or building products, you'll find me playing the bass

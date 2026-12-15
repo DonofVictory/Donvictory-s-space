@@ -1,4 +1,10 @@
 // Draws the ID badge faces for the Lanyard hero at the card's 1.6 : 2.25 ratio.
+// The site ships the saved results (public/badge-front.webp and badge-back.webp)
+// so visitors don't wait for them to be drawn. To change the badge, edit this
+// file, run the dev server, and in the browser console run:
+//   const m = await import("/scripts/badgeImage.js");
+//   await m.makeBadgeImages("/projects/about-pic.jpeg");
+// then save both returned images over the files in public/ as WebP.
 const W = 800;
 const H = 1125;
 const INK = "#0a0a0a";

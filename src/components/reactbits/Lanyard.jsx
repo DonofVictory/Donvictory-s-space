@@ -874,6 +874,9 @@ const Lanyard = ({
     let time = 0;
     let visible = true;
     let alive = true;
+    // Nothing is drawn until the shaders are compiled and the faces are loaded.
+    let ready = false;
+    let facesLoaded = Promise.resolve();
     let placed = false;
     let hovering = false;
     let press = null;
@@ -966,7 +969,7 @@ const Lanyard = ({
       const imageKey = `${s.frontImage}|${s.backImage}|${s.strapImage}`;
       if (imageKey !== applied.imageKey) {
         const token = ++imageToken;
-        Promise.all([
+        facesLoaded = Promise.all([
           loadImage(imageCache, s.frontImage),
           loadImage(imageCache, s.backImage),
           loadImage(imageCache, s.strapImage)
@@ -1145,7 +1148,7 @@ const Lanyard = ({
     };
 
     const start = () => {
-      if (raf || !visible || !alive) return;
+      if (raf || !ready || !visible || !alive) return;
       sim.calm = 0;
       last = performance.now();
       raf = requestAnimationFrame(tick);
@@ -1247,7 +1250,7 @@ const Lanyard = ({
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
       renderer.setSize(view.width, view.height, false);
       apply();
-      render();
+      if (ready) render();
     };
 
     const resizeObserver = new ResizeObserver(resize);
@@ -1264,6 +1267,18 @@ const Lanyard = ({
 
     applyRef.current = apply;
     resize();
+
+    // Compiling on first render froze the page for over half a second, so let the
+    // GPU driver do it in the background. Deferred a tick so a component that
+    // unmounts straight away (StrictMode) never starts compiling.
+    Promise.resolve()
+      .then(() => (alive ? Promise.all([renderer.compileAsync(scene, camera), facesLoaded]) : null))
+      .catch(() => {})
+      .then(() => {
+        if (!alive) return;
+        ready = true;
+        start();
+      });
 
     return () => {
       alive = false;

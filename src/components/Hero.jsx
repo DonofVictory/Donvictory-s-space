@@ -1,41 +1,31 @@
-import { lazy, Suspense, useEffect, useState } from "react";
+import { lazy, Suspense } from "react";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import SplitText from "./reactbits/SplitText";
 import { scrollToTarget } from "../lib/smoothScroll";
-import { makeBadgeImages } from "../lib/badgeImage";
 
-// three.js is large, so the badge loads after the text is on screen.
-const Lanyard = lazy(() => import("./reactbits/Lanyard"));
+// three.js is large, so it has its own file and never blocks the text. The
+// download starts right away instead of waiting for the hero to render.
+const lanyardModule = import("./reactbits/Lanyard");
+lanyardModule.catch(() => {}); // lazy() reports a failed load when it renders
+const Lanyard = lazy(() => lanyardModule);
 
 function Badge() {
-  const [faces, setFaces] = useState(null);
-
-  useEffect(() => {
-    let alive = true;
-    makeBadgeImages("/projects/about-pic.jpeg").then((f) => alive && setFaces(f));
-    return () => {
-      alive = false;
-    };
-  }, []);
-
   return (
     <div className="relative h-full w-full" aria-hidden="true">
-      {faces && (
-        <Suspense fallback={null}>
-          <Lanyard
-            frontImage={faces.front}
-            backImage={faces.back}
-            cardColor="#ffffff"
-            finish="matte"
-            strapColor="#0a0a0a"
-            metal="silver"
-            size={0.52}
-            strapLength={0.55}
-            breeze={0.12}
-            damping={0.78}
-          />
-        </Suspense>
-      )}
+      <Suspense fallback={null}>
+        <Lanyard
+          frontImage="/badge-front.webp"
+          backImage="/badge-back.webp"
+          cardColor="#ffffff"
+          finish="matte"
+          strapColor="#0a0a0a"
+          metal="silver"
+          size={0.52}
+          strapLength={0.55}
+          breeze={0.12}
+          damping={0.78}
+        />
+      </Suspense>
     </div>
   );
 }

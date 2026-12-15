@@ -1,0 +1,14 @@
+{
+  "redirects": [
+    {
+      "source": "/cv.html",
+      "destination": "/cv.pdf",
+      "permanent": false
+    },
+    {
+      "source": "/resume.html",
+      "destination": "/cv.pdf",
+      "permanent": false
+    }
+  ]
+}
